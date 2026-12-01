@@ -34,28 +34,28 @@ def validate_file(filepath: Path) -> None:
         raise ValueError(f"File vượt quá kích thước cho phép: {file_size} bytes")
 
 
+if __name__ == "__main__":
+    def create_sample_documents():
+        base = Path("examples/sample_documents")
+        (base / "nested").mkdir(parents=True, exist_ok=True)
 
-def create_sample_documents():
-    base = Path("examples/sample_documents")
-    (base / "nested").mkdir(parents=True, exist_ok=True)
+        for f in [
+            base / "python.txt",
+            base / "ai.pdf",
+            base / "image.png",
+            base / "notes.TXT",
+            base / "nested" / "machine_learning.txt",
+        ]:
+            f.touch()
 
-    for f in [
-        base / "python.txt",
-        base / "ai.pdf",
-        base / "image.png",
-        base / "notes.TXT",
-        base / "nested" / "machine_learning.txt",
-    ]:
-        f.touch()
+    create_sample_documents()
 
-create_sample_documents()
-
-data_dir = Path("examples/sample_documents")
-for filepath in discover_files(data_dir):
-    try:
-        validate_file(filepath)
-        print(f"VALID: {filepath.name}")
-    # Lỗi vẫn quăng ra except rồi tiếp tục loop
-    except (FileNotFoundError, ValueError) as error:
-        print(f"INVALID: {filepath.name} - {error}")
+    data_dir = Path("examples/sample_documents")
+    for filepath in discover_files(data_dir):
+        try:
+            validate_file(filepath)
+            print(f"VALID: {filepath.name}")
+        # Lỗi vẫn quăng ra except rồi tiếp tục loop
+        except (FileNotFoundError, ValueError) as error:
+            print(f"INVALID: {filepath.name} - {error}")
 
