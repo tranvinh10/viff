@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
+from typing import Any
 
-# Thiết kế Chunk và Metadata
 @dataclass
 class Chunk:
     chunk_id: str
@@ -9,4 +9,4 @@ class Chunk:
     text: str
     start_char: int
     end_char: int
-    metadata: dict = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)

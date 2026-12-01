@@ -1,4 +1,5 @@
 from pathlib import Path
+import uuid
 
 from document_processor.models.document import Document
 from document_processor.processors.validator import validate_file
@@ -21,7 +22,8 @@ def process_file(filepath, chunk_size: int = 500, chunk_overlap: int = 100):
     content = loader.load(filepath)
 
     document = Document(
-        id=filepath.stem,              # vd: "sample" cho sample.pdf - đơn giản, dễ trace khi debug
+        # không phụ thuộc tên file -> 2 file khác nhau (dù trùng tên) không bao giờ trùng id
+        id=str(uuid.uuid4()),  
         filename=filepath.name,
         file_path=str(filepath),
         file_type=file_type,

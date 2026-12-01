@@ -2,7 +2,7 @@ from document_processor.models.chunk import Chunk
 
 
 def split_text(text: str, chunk_size: int = 500, chunk_overlap: int = 100):
-    """Chia text theo ký tự, có overlap. Trả về list (chunk_text, start_char, end_char)."""
+    """Chia text theo ký tự, có overlap. Yield từng tuple (chunk_text, start_char, end_char)."""
     if chunk_size <= 0:
         raise ValueError("chunk_size phải lớn hơn 0")
     if chunk_overlap < 0:
@@ -10,20 +10,17 @@ def split_text(text: str, chunk_size: int = 500, chunk_overlap: int = 100):
     if chunk_overlap >= chunk_size:
         raise ValueError("chunk_overlap phải nhỏ hơn chunk_size")
     if not text:
-        return []
+        return  # generator: return trơn = dừng ngay, không yield gì
 
-    chunks = []
     start = 0
     text_length = len(text)
 
     while start < text_length:
         end = min(start + chunk_size, text_length)
-        chunks.append((text[start:end], start, end))
+        yield (text[start:end], start, end)
         if end == text_length:
             break
         start = end - chunk_overlap
-
-    return chunks
 
 
 def chunk_document(document, chunk_size: int = 500, chunk_overlap: int = 100):
