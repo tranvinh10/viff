@@ -26,26 +26,26 @@ class Document:
             "metadata": self.metadata,
         }
 
+if __name__ == "__main__":
+    doc1 = Document(
+        id="doc_001",
+        filename="python.pdf",
+        file_path="data/python.pdf",
+        file_type="pdf",
+        file_size=102400,
+        content="Python is a programming language."
+    )
 
-doc1 = Document(
-    id="doc_001",
-    filename="python.pdf",
-    file_path="data/python.pdf",
-    file_type="pdf",
-    file_size=102400,
-    content="Python is a programming language."
-)
+    doc2 = Document(
+        id="doc_002",
+        filename="ai.txt",
+        file_path="data/ai.txt",
+        file_type="txt",
+        file_size=2048,
+        content="Artificial Intelligence."
+    )
 
-doc2 = Document(
-    id="doc_002",
-    filename="ai.txt",
-    file_path="data/ai.txt",
-    file_type="txt",
-    file_size=2048,
-    content="Artificial Intelligence."
-)
+    doc1.metadata["source"] = "upload"
 
-doc1.metadata["source"] = "upload"
-
-print(doc1.to_dict())
-print(doc2.to_dict())
+    print(doc1.to_dict())
+    print(doc2.to_dict())
