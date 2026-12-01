@@ -1,6 +1,8 @@
 from pathlib import Path
 from fpdf import FPDF
 
+# Chạy một lần để tạo ra Data test
+
 DATA_DIR = Path(__file__).parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
