@@ -3,8 +3,10 @@ from pathlib import Path
 
 from document_processor.processors.pipeline import process_file
 
-
+# fixture = hàm chuẩn bị dữ liệu/môi trường sẵn, để test dùng lại mà không phải viết lặp lại.
 @pytest.fixture
+# tmp_path ở đây là 1 fixture có sẵn của pytest
+# ỗi lần 1 test chạy, pytest tự tạo 1 thư mục tạm riêng biệt, test xong tự xóa
 def sample_txt_file(tmp_path: Path) -> Path:
     filepath = tmp_path / "sample.txt"
     filepath.write_text("Python is great. " * 50, encoding="utf-8")
@@ -23,9 +25,12 @@ def sample_pdf_file(tmp_path: Path) -> Path:
     pdf.output(str(filepath))
     return filepath
 
-
+# test function của pytest
+# Pytest tự nhận diện: bất kỳ hàm nào tên bắt đầu bằng test_, 
+# nằm trong file test_*.py, đều được coi là 1 test case.
 def test_process_file_txt_returns_chunks(sample_txt_file):
     chunks = process_file(sample_txt_file, chunk_size=200, chunk_overlap=50)
+    # assert <điều kiện>. Nếu điều kiện là False, pytest raise AssertionError ngay tại dòng đó
     assert len(chunks) > 1
     assert chunks[0].document_id == "sample"
     assert chunks[0].chunk_id == "sample_chunk_000"
