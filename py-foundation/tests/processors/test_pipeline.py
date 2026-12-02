@@ -3,27 +3,6 @@ from pathlib import Path
 
 from document_processor.processors.pipeline import process_file
 
-# fixture = hàm chuẩn bị dữ liệu/môi trường sẵn, để test dùng lại mà không phải viết lặp lại.
-@pytest.fixture
-# tmp_path ở đây là 1 fixture có sẵn của pytest
-# ỗi lần 1 test chạy, pytest tự tạo 1 thư mục tạm riêng biệt, test xong tự xóa
-def sample_txt_file(tmp_path: Path) -> Path:
-    filepath = tmp_path / "sample.txt"
-    filepath.write_text("Python is great. " * 50, encoding="utf-8")
-    return filepath
-
-
-@pytest.fixture
-def sample_pdf_file(tmp_path: Path) -> Path:
-    from fpdf import FPDF
-
-    filepath = tmp_path / "sample.pdf"
-    pdf = FPDF()
-    pdf.add_page()
-    pdf.set_font("Helvetica", size=12)
-    pdf.multi_cell(0, 10, "Artificial Intelligence is transforming enterprise software.")
-    pdf.output(str(filepath))
-    return filepath
 
 # test function của pytest
 # Pytest tự nhận diện: bất kỳ hàm nào tên bắt đầu bằng test_, 

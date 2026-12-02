@@ -4,7 +4,7 @@ from pathlib import Path
 from document_processor.loaders.text_loader import TextLoader
 from document_processor.loaders.pdf_loader import PDFLoader
 
-
+# fixture = hàm chuẩn bị dữ liệu/môi trường sẵn, để test dùng lại mà không phải viết lặp lại.
 @pytest.fixture
 def sample_txt(tmp_path: Path) -> Path:
     """File .txt tạm, có nội dung thật, tự xóa sau khi test xong."""
