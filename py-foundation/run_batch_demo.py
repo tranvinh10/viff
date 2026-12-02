@@ -18,6 +18,9 @@ INPUT_DIR = Path(__file__).parent / "data"
 OUTPUT_DIR = Path(__file__).parent / "output"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
+# không còn tận dụng được lợi ích tiết kiệm bộ nhớ của generator ở bước đó.
+# Generator chỉ giúp tiết kiệm bộ nhớ ở phần danh sách đường dẫn đầu vào
+# chứ chưa biến toàn bộ batch pipeline thành streaming
 filepaths = list(discover_files(INPUT_DIR))
 chunks, report = process_batch(filepaths)
 
