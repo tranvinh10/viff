@@ -1,0 +1,44 @@
+[
+  {
+    "chunk_id": "1587dab3-d573-429f-9cd7-e3e28447f238_chunk_000",
+    "document_id": "1587dab3-d573-429f-9cd7-e3e28447f238",
+    "chunk_index": 0,
+    "text": "Artificial Intelligence is transforming enterprise software.",
+    "start_char": 0,
+    "end_char": 60,
+    "metadata": {
+      "source": "D:\\Dev\\Directory\\viff\\py-foundation\\data\\sample.pdf",
+      "status": "loaded",
+      "filename": "sample.pdf",
+      "file_type": "pdf"
+    }
+  },
+  {
+    "chunk_id": "1c543b1a-b549-48ce-b288-29fce6052536_chunk_000",
+    "document_id": "1c543b1a-b549-48ce-b288-29fce6052536",
+    "chunk_index": 0,
+    "text": "Python is a high-level, general-purpose programming language. It is widely used in machine learning, data science, and automation. Python is a high-level, general-purpose programming language. It is widely used in machine learning, data science, and automation. Python is a high-level, general-purpose programming language. It is widely used in machine learning, data science, and automation. Python is a high-level, general-purpose programming language. It is widely used in machine learning, data s",
+    "start_char": 0,
+    "end_char": 500,
+    "metadata": {
+      "source": "D:\\Dev\\Directory\\viff\\py-foundation\\data\\sample.txt",
+      "status": "loaded",
+      "filename": "sample.txt",
+      "file_type": "txt"
+    }
+  },
+  {
+    "chunk_id": "1c543b1a-b549-48ce-b288-29fce6052536_chunk_001",
+    "document_id": "1c543b1a-b549-48ce-b288-29fce6052536",
+    "chunk_index": 1,
+    "text": "is a high-level, general-purpose programming language. It is widely used in machine learning, data science, and automation. Python is a high-level, general-purpose programming language. It is widely used in machine learning, data science, and automation. ",
+    "start_char": 400,
+    "end_char": 655,
+    "metadata": {
+      "source": "D:\\Dev\\Directory\\viff\\py-foundation\\data\\sample.txt",
+      "status": "loaded",
+      "filename": "sample.txt",
+      "file_type": "txt"
+    }
+  }
+]

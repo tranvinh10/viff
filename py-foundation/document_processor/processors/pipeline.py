@@ -6,7 +6,7 @@ from document_processor.processors.validator import validate_file
 from document_processor.processors.loader_factory import get_loader
 from document_processor.processors.chunker import chunk_document
 
-
+# pipeline xử lý một file
 def process_file(filepath, chunk_size: int = 500, chunk_overlap: int = 100):
     """
     Validator -> Loader -> Document -> Chunker -> List[Chunk]
