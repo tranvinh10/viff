@@ -3,8 +3,9 @@ from fpdf import FPDF
 
 # Chạy một lần để tạo ra Data test
 
-DATA_DIR = Path(__file__).parent / "data"
-DATA_DIR.mkdir(exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 (DATA_DIR / "sample.txt").write_text(
     "Python is a high-level, general-purpose programming language. "

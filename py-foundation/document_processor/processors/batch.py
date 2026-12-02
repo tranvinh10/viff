@@ -33,7 +33,7 @@ class BatchReport:
 
 def process_batch(filepaths: list[Path]) -> tuple[list[Chunk], BatchReport]:
     """
-    M5.1 + M5.2: xử lý nhiều file; 1 file lỗi KHÔNG làm dừng cả batch.
+    Mission: xử lý nhiều file; 1 file lỗi KHÔNG làm dừng cả batch.
     """
     all_chunks: list[Chunk] = []
     file_results: list[FileResult] = []
@@ -46,7 +46,7 @@ def process_batch(filepaths: list[Path]) -> tuple[list[Chunk], BatchReport]:
             chunks = process_file(filepath)
         except Exception as error:
             # M5.2: cô lập lỗi TẠI ĐÂY — log lại rồi continue, không để crash cả batch
-            logger.error("Lỗi khi xử lý %s: %s", filepath, error)
+            logger.exception("Lỗi khi xử lý %s: %s", filepath, error)
             file_results.append(FileResult(filepath=str(filepath), status="failed", error=str(error)))
             continue
 
